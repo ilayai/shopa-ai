@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHOPA AI</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #101018;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  height: 65px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #292838;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #9874ff;
+}
+
+.status {
+  color: #aaa;
+  font-size: 12px;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 70px 20px 30px;
+}
+
+h1 {
+  font-size: 38px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+h1 span {
+  color: #9874ff;
+}
+
+.subtitle {
+  text-align: center;
+  color: #999;
+  margin-bottom: 45px;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.tool {
+  background: #191925;
+  border: 1px solid #302d42;
+  border-radius: 14px;
+  padding: 18px 10px;
+  text-align: center;
+  color: #ddd;
+  font-size: 14px;
+}
+
+.tool b {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 9px;
+}
+
+.chat {
+  background: #191925;
+  border: 1px solid #353047;
+  border-radius: 18px;
+  padding: 20px;
+}
+
+#messages {
+  min-height: 100px;
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.message {
+  background: #27243a;
+  border-radius: 12px;
+  padding: 13px;
+  margin-bottom: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.input-area {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  background: #101018;
+  border: 1px solid #403a56;
+  border-radius: 12px;
+  padding: 15px;
+  color: white;
+  outline: none;
+  font-size: 15px;
+}
+
+button {
+  background: linear-gradient(135deg, #7956ed, #5269e9);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 0 20px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  color: #666;
+  font-size: 12px;
+  padding: 35px 10px;
+}
+
+@media(max-width: 550px) {
+  main { padding-top: 45px; }
+  h1 { font-size: 29px; }
+  .tools { grid-template-columns: repeat(2, 1fr); }
+  .input-area { flex-wrap: wrap; }
+  button { min-height: 45px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SHOPA <span>AI</span></div>
+  <div class="status">Новая эра ИИ</div>
+</header>
+
+<main>
+  <h1>Будущее начинается с <span>AI</span></h1>
+  <p class="subtitle">
+    Твоя универсальная платформа искусственного интеллекта
+  </p>
+
+  <div class="tools">
+    <div class="tool"><b>✦</b>ИИ-чат</div>
+    <div class="tool"><b>⌘</b>Программирование</div>
+    <div class="tool"><b>◈</b>Изображения</div>
+    <div class="tool"><b>▣</b>Видео</div>
+    <div class="tool"><b>⌕</b>Исследования</div>
+    <div class="tool"><b>✧</b>Творчество</div>
+  </div>
+
+  <div class="chat">
+    <div id="messages">
+      <div class="message">
+        Привет! Я SHOPA AI. Чем могу помочь?
+      </div>
+    </div>
+
+    <div class="input-area">
+      <input id="question"
+        type="text"
+        placeholder="Напиши свой вопрос...">
+      <button onclick="sendMessage()">Отправить</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  SHOPA AI © 2026 · Первая версия платформы
+</footer>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("question");
+  const messages = document.getElementById("messages");
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "message";
+  userMessage.textContent = question;
+  messages.appendChild(userMessage);
+
+  const answer = document.createElement("div");
+  answer.className = "message";
+  answer.textContent =
+    "Это демонстрационная версия SHOPA AI. Настоящий ИИ мы подключим на следующем этапе!";
+  messages.appendChild(answer);
+
+  input.value = "";
+  messages.scrollTop = messages.scrollHeight;
+}
+
+document.getElementById("question").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") sendMessage();
+  });
+</script>
+
+</body>
+</html>
